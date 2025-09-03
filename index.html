@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Нажми на круг!</title>
+  <style>
+    body {
+      margin: 0;
+      background: #222;
+      color: #fff;
+      font-family: sans-serif;
+    }
+    .game-area {
+      position: relative;
+      width: 700px;
+      height: 700px;
+      background: #111;
+      margin: 40px auto;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 0 16px #000;
+    }
+    #circle {
+      width: 80px;
+      height: 80px;
+      border-radius: 100%;
+      position: absolute;
+      background: #0c8d25;
+      box-shadow: 0 0 20px #36cf1b;
+      animation: moveCircle 6s infinite;
+      cursor: pointer;
+    }
+    @keyframes moveCircle {
+      0% { left: 0; top: 0; }
+      10% { left: 600px; top: 80px;}
+      25% { left: 620px; top: 600px;}
+      42% { left: 340px; top: 650px;}
+      60% { left: 0; top: 600px;}
+      80% { left: 300px; top: 100px;}
+      100% { left: 0; top: 0;}
+    }
+    .score-block {
+      text-align: center;
+      margin-top: 20px;
+    }
+  
+    }
+  </style>
+<script type="text/javascript" nonce="19ef84fed16f4c23b799166dfa4" src="//local.adguard.org?ts=1756909058572&amp;type=content-script&amp;dmn=ide.monaca.mobi&amp;pth=%2Fapi%2Fproject%2F68b1c570e78885d23da2710c%2Ffile%2Fread%2F%2Fwww%2Findex.html%3FrequestContentType%3D%26encoding%3D%26api_token%3D4745d0f7d7b854f13499f9afe21195eb6b3fdf0e&amp;app=chrome.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script>
+<script type="text/javascript" nonce="19ef84fed16f4c23b799166dfa4" src="//local.adguard.org?ts=1756909058572&amp;name=AdGuard%20Assistant&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script></head>
+<body>
+  <div class="game-area">
+    <div id="circle" onclick="increaseScore()"></div>
+  </div>
+  <div class="score-block">
+    <span>Очки: <span id="score">0</span></span>
+    <button onclick="restart()">Сбросить</button>
+  </div>
+  <script>
+    let score = 0;
+    function increaseScore() {
+      score++;
+      document.getElementById('score').textContent = score;
+    }
+    function restart() {
+      score = 0;
+      document.getElementById('score').textContent = score;
+    }
+  </script>
+</body>
+</html>]
